@@ -5,6 +5,8 @@
     "whatsapp": "5511985063638",
     "igLink": "https://www.instagram.com/gostosuras.e.travessuras/",
     "fbLink": "https://www.facebook.com/doces.gostosuras.e.travessuras",
+    "menuPdfUrl": "",
+    "menuPdfName": "",
     "seasonalConfig": {
       "enabled": true,
       "emoji": "🎄",
@@ -315,5 +317,5 @@
       "updatedAt": "2026-11-22T12:57:17.834Z"
     }
   ],
-  "exportDate": "2026-12-07T17:31:17.273Z"
+  "exportDate": "2026-12-07T18:28:05.847Z"
 }
