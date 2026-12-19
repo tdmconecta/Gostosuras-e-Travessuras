@@ -200,7 +200,7 @@
       <h2 class="text-3xl sm:text-4xl font-title font-bold text-sweet-darkMoka mb-3">Nosso Cardápio Artesanal</h2>
       <p class="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
         Selecione os itens desejados, informe a quantidade unitária e solicite seu orçamento personalizado. <br>
-        <span class="text-sweet-darkPink font-bold">Todos os itens com Preço Sob Consulta.</span>
+        <span class="text-sweet-darkPink font-bold">Todos os itens com Valor Sob Consulta.</span>
       </p>
       <div id="menu-btn-pdf-container" class="hidden mt-5 flex justify-center">
         <button type="button" onclick="window.openPdfModal()" class="inline-flex items-center gap-2.5 bg-sweet-darkMoka hover:bg-[#3A2823] active:scale-95 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-md hover:shadow-lg transition cursor-pointer">
@@ -269,7 +269,7 @@
         <div class="bg-sweet-softPink p-5 sm:p-6 rounded-2xl border border-pink-200 flex flex-col sm:flex-row justify-between items-center gap-4">
           <div>
             <div class="text-xs text-gray-600 font-semibold">Valor do Orçamento</div>
-            <div class="text-2xl sm:text-3xl font-title font-bold text-sweet-darkPink" id="calc-total-price">Preço Sob Consulta</div>
+            <div class="text-2xl sm:text-3xl font-title font-bold text-sweet-darkPink" id="calc-total-price">Valor Sob Consulta</div>
             <div class="text-[11px] text-gray-500 font-medium mt-0.5" id="calc-total-units">0 unidades selecionadas no total</div>
           </div>
           <button onclick="window.sendCalcOrderToWhatsApp()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition flex items-center justify-center gap-2.5 text-sm active:scale-95 cursor-pointer">
@@ -416,7 +416,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-gray-600 mb-1">PREÇO PADRÃO</label>
-            <input type="text" id="form-item-price" disabled class="w-full border rounded-xl p-2.5 font-bold text-sweet-darkPink bg-gray-100 cursor-not-allowed outline-none" value="Preço Sob Consulta">
+            <input type="text" id="form-item-price" disabled class="w-full border rounded-xl p-2.5 font-bold text-sweet-darkPink bg-gray-100 cursor-not-allowed outline-none" value="Valor Sob Consulta">
           </div>
         </div>
         <div>
@@ -532,7 +532,7 @@
                   <i class="fa-solid fa-circle-check text-emerald-600"></i> Permanente (IndexedDB + Storage)
                 </span>
               </div>
-              <p class="text-xs text-gray-500 mt-0.5">Adicione ou edite doces. Todos os itens exibem Preço Sob Consulta.</p>
+              <p class="text-xs text-gray-500 mt-0.5">Adicione ou edite doces. Todos os itens exibem Valor Sob Consulta.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <button onclick="window.downloadCardapioJson()" class="bg-white hover:bg-pink-50 text-sweet-darkMoka text-xs font-bold px-3 py-2 rounded-xl border border-pink-200 flex items-center gap-1.5 shadow-2xs transition" title="Baixar arquivo cardapio.json para subir no GitHub e atualizar todos os clientes">
@@ -1168,7 +1168,7 @@
 
     window.handleCategoryChange = function() {
       const priceInput = document.getElementById('form-item-price');
-      if (priceInput) priceInput.value = 'Preço Sob Consulta';
+      if (priceInput) priceInput.value = 'Valor Sob Consulta';
     };
 
     let currentPdfObjectUrl = '';
@@ -1689,7 +1689,7 @@
         const activeImgIdx = (window.cardPhotoIndexes[sweet.id] || 0) % imgs.length;
         const currentImg = imgs[activeImgIdx];
         const currentQty = calcCart[sweet.id] || 0;
-        const priceBadge = 'Preço Sob Consulta';
+        const priceBadge = 'Valor Sob Consulta';
         const stepQty = 1;
         const hasMultiple = imgs.length > 1;
 
@@ -1833,7 +1833,7 @@
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-sweet-softPink p-3.5 rounded-2xl border border-pink-200 text-xs gap-3">
               <div>
                 <span class="font-bold text-sweet-darkMoka block text-sm">${sweet.nome}</span>
-                <span class="text-[11px] text-gray-500">${sweet.categoria} • Preço Sob Consulta</span>
+                <span class="text-[11px] text-gray-500">${sweet.categoria} • Valor Sob Consulta</span>
               </div>
               <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-3">
                 <div class="flex items-center gap-1.5 bg-white border border-pink-200 rounded-xl px-2 py-1">
@@ -1841,7 +1841,7 @@
                   <span class="font-bold text-xs text-sweet-darkMoka min-w-[44px] text-center">${qty} un</span>
                   <button type="button" onclick="window.updateCalcQty('${sweet.id}', 1)" class="w-6 h-6 rounded text-xs font-bold text-gray-600 hover:text-sweet-darkPink cursor-pointer" title="Aumentar 1 unidade">+</button>
                 </div>
-                <span class="font-bold text-sweet-darkPink whitespace-nowrap">Preço Sob Consulta</span>
+                <span class="font-bold text-sweet-darkPink whitespace-nowrap">Valor Sob Consulta</span>
                 <button type="button" onclick="window.updateCalcQty('${sweet.id}', -${qty})" class="text-gray-400 hover:text-red-500 p-1 transition cursor-pointer" title="Remover item">
                   <i class="fa-solid fa-trash"></i>
                 </button>
@@ -1851,7 +1851,7 @@
         }).join('');
       }
 
-      document.getElementById('calc-total-price').innerText = 'Preço Sob Consulta';
+      document.getElementById('calc-total-price').innerText = 'Valor Sob Consulta';
       document.getElementById('calc-total-units').innerText = `${totalUnits} ${totalUnits === 1 ? 'unidade selecionada' : 'unidades selecionadas no total'}`;
     };
 
@@ -1883,7 +1883,7 @@
           const qty = calcCart[id];
           totalUnits += qty;
           text += `• *${sweet.nome}* (${sweet.categoria})\n`;
-          text += `   Qtd: ${qty} ${qty === 1 ? 'unidade' : 'unidades'} | Valor: Preço Sob Consulta\n`;
+          text += `   Qtd: ${qty} ${qty === 1 ? 'unidade' : 'unidades'} | Valor: Valor Sob Consulta\n`;
         }
       });
 
@@ -1893,7 +1893,7 @@
 
       text += `\n📊 *RESUMO DO PEDIDO:*\n`;
       text += `• Total de Itens: ${totalUnits} ${totalUnits === 1 ? 'unidade' : 'unidades'}\n`;
-      text += `• Valor: *Preço Sob Consulta*\n`;
+      text += `• Valor: *Valor Sob Consulta*\n`;
       text += `• Forma de Pagamento Preferida: *${paymentDisplay}*\n`;
       if (orderNotes) text += `\n💬 *Observações:* ${orderNotes}\n`;
       text += `\nGostaria de receber o orçamento e confirmar a disponibilidade para esta data. Aguardo seu retorno! Obrigado(a)! ✨`;
@@ -1954,7 +1954,7 @@
           <td class="p-3"><img src="${item.imagens || ''}" class="w-10 h-10 object-cover rounded-xl border border-pink-200"></td>
           <td class="p-3 font-bold text-sweet-darkMoka">${item.nome}</td>
           <td class="p-3"><span class="text-[10px] bg-sweet-softPink text-sweet-darkPink font-bold px-2 py-1 rounded-full border border-pink-200">${item.categoria}</span></td>
-          <td class="p-3 font-semibold text-sweet-darkPink">Preço Sob Consulta</td>
+          <td class="p-3 font-semibold text-sweet-darkPink">Valor Sob Consulta</td>
           <td class="p-3 text-right space-x-2">
             <button onclick="window.openEditSweetModal('${item.id}')" class="text-blue-600 text-xs font-bold hover:underline"><i class="fa-solid fa-pen"></i> Editar</button>
             <button onclick="window.deleteSweet('${item.id}')" class="text-red-500 text-xs font-bold hover:underline"><i class="fa-solid fa-trash"></i> Excluir</button>
@@ -1967,7 +1967,7 @@
       document.getElementById('form-item-id').value = '';
       document.getElementById('form-item-name').value = '';
       document.getElementById('form-item-category').value = 'Doce de Festa';
-      document.getElementById('form-item-price').value = 'Preço Sob Consulta';
+      document.getElementById('form-item-price').value = 'Valor Sob Consulta';
       document.getElementById('form-item-desc').value = '';
 
       [1, 2, 3].forEach(num => {
@@ -1989,7 +1989,7 @@
       document.getElementById('form-item-id').value = sweet.id;
       document.getElementById('form-item-name').value = sweet.nome;
       document.getElementById('form-item-category').value = sweet.categoria;
-      document.getElementById('form-item-price').value = 'Preço Sob Consulta';
+      document.getElementById('form-item-price').value = 'Valor Sob Consulta';
       document.getElementById('form-item-desc').value = sweet.descricao || '';
 
       const photos = [
